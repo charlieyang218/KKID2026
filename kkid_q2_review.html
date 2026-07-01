@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KKID 2026 Q2 销售复盘</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #66717a;
+      --line: #dfe5e8;
+      --paper: #f7f8f6;
+      --panel: #ffffff;
+      --teal: #177e89;
+      --green: #4f8f5b;
+      --gold: #b98223;
+      --coral: #c75d4d;
+      --blue: #3b6ea8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      letter-spacing: 0;
+    }
+    header {
+      min-height: 58vh;
+      display: grid;
+      align-items: end;
+      padding: 28px clamp(18px, 4vw, 56px) 32px;
+      color: var(--ink);
+      background:
+        url("geneiii_logo.jpg") right clamp(18px, 3vw, 36px) top clamp(18px, 3vw, 36px) / clamp(120px, 16vw, 220px) no-repeat,
+        linear-gradient(135deg, #f1f6f2 0%, #dceee4 55%, #c6e0d0 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(241,246,242,0) 0%, rgba(241,246,242,0) 35%, rgba(241,246,242,.6) 100%);
+      pointer-events: none;
+    }
+    header > * { position: relative; z-index: 1; }
+    .hero {
+      max-width: min(1180px, calc(100% - clamp(140px, 20vw, 260px)));
+      width: 100%;
+      margin: 0 auto 0 0;
+    }
+    .eyebrow { font-size: 14px; opacity: .72; margin-bottom: 12px; color: var(--teal); letter-spacing: .04em; text-transform: uppercase; }
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 7vw, 80px);
+      line-height: .98;
+      font-weight: 750;
+    }
+    .subtitle {
+      max-width: 760px;
+      margin: 18px 0 0;
+      font-size: clamp(16px, 2vw, 22px);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 28px) 48px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: -64px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(24, 37, 45, .08);
+    }
+    .kpi-label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .kpi-value { font-size: clamp(24px, 3vw, 36px); font-weight: 760; line-height: 1.1; }
+    .kpi-note { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    section { margin-top: 28px; }
+    .section-title { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 24px; }
+    .note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .month-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 15px;
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .tab.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .bars { display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(150px, 42%) 92px; gap: 10px; align-items: center; min-height: 32px; }
+    .name { font-size: 13px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .track { height: 10px; background: #edf1f2; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: inherit; background: var(--teal); }
+    .value { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; }
+    .table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+    .table th, .table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .table th { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .table td { word-break: break-word; }
+    .pill { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #edf3f1; color: #245047; font-size: 12px; white-space: nowrap; }
+    .insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .insights h3 { margin: 0 0 8px; font-size: 16px; }
+    .insights p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 16px; align-items: stretch; }
+    .stack { display: grid; gap: 12px; }
+    .spark { display: flex; align-items: end; gap: 12px; height: 210px; padding-top: 12px; }
+    .month-bar { flex: 1; min-width: 64px; display: grid; grid-template-rows: 1fr auto auto; gap: 7px; text-align: center; }
+    .col { align-self: end; border-radius: 6px 6px 0 0; background: var(--green); min-height: 4px; }
+    .col.may { background: var(--teal); }
+    .col.june { background: var(--coral); }
+    .pie-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; min-height: 250px; }
+    .pie {
+      width: 220px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) 0 50%, var(--gold) 50% 75%, var(--green) 75% 100%);
+      box-shadow: inset 0 0 0 18px rgba(255,255,255,.42), 0 12px 26px rgba(24, 37, 45, .10);
+    }
+    .legend { display: grid; gap: 12px; }
+    .legend-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .footnote { margin-top: 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    @media (max-width: 860px) {
+      header {
+        min-height: 56vh;
+        padding-top: 22px;
+        background:
+          url("geneiii_logo.jpg") right 14px top 14px / 96px no-repeat,
+          linear-gradient(135deg, #f1f6f2 0%, #dceee4 55%, #c6e0d0 100%);
+      }
+      header::before {
+        background: linear-gradient(180deg, rgba(241,246,242,0) 0%, rgba(241,246,242,0) 28%, rgba(241,246,242,.7) 100%);
+      }
+      .hero { max-width: 100%; }
+      .kpis, .grid-2, .split, .insights { grid-template-columns: 1fr; }
+      .kpis { margin-top: -44px; }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+      .value { text-align: left; }
+      .table { font-size: 12px; }
+      .table th, .table td { padding: 8px 6px; }
+      .pill { white-space: normal; }
+      .pie-wrap { grid-template-columns: 1fr; justify-items: center; }
+      .legend { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">KKID 云店 · 2026 Q2 销售复盘</div>
+      <h1>5 月爆发，6 月回落后的机会重构</h1>
+      <p class="subtitle">本页基于 4-6 月商品明细与月度销售额汇总生成。销售额总览以汇总表退后金额为准，商品排行已剔除 0 元赠品。</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpis">
+      <div class="card">
+        <div class="kpi-label">Q2 销售额 GSV</div>
+        <div class="kpi-value">¥490,628.02</div>
+        <div class="kpi-note">附件 4 `退后金额（GSV）` 汇总口径</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">5 月销售占比</div>
+        <div class="kpi-value">89.9%</div>
+        <div class="kpi-note">Q2 增长集中在 5 月大促窗口</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">付费商品件数</div>
+        <div class="kpi-value">425</div>
+        <div class="kpi-note">已剔除 0 元赠品；件均销售额约 ¥1,154.42</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Q2 商品 SKU</div>
+        <div class="kpi-value">33</div>
+        <div class="kpi-note">高贡献 SKU 集中在女性抗衰与美白套组</div>
+      </div>
+    </div>
+
+    <section class="split">
+      <div class="card">
+        <div class="section-title">
+          <h2>月度销售额</h2>
+          <span class="note">正式 GSV</span>
+        </div>
+        <div class="spark" id="monthlySales"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">
+          <h2>季度品类结构</h2>
+          <span class="note">剔除赠品后的付费商品结构</span>
+        </div>
+        <div class="pie-wrap" id="categoryPie"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <div>
+          <h2>月度商品排行</h2>
+          <div class="note">已剔除 0 元赠品，金额排行按明细销售额排序</div>
+        </div>
+        <div class="month-tabs" id="tabs"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-title"><h2 id="qtyTitle">数量排行</h2><span class="note">组合装数量</span></div>
+          <div class="bars" id="qtyBars"></div>
+        </div>
+        <div class="card">
+          <div class="section-title"><h2 id="gmvTitle">金额排行</h2><span class="note">明细销售额</span></div>
+          <div class="bars" id="gmvBars"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 16px;">
+        <div class="section-title"><h2 id="monthSummaryTitle">月度结构</h2><span class="note" id="monthSummaryNote"></span></div>
+        <table class="table" id="monthCategory"></table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>洞察与下季度机会</h2>
+        <span class="note">由商品名、价格带、销售结构推断</span>
+      </div>
+      <div class="insights">
+        <div class="card">
+          <h3>1. 核心人群偏好</h3>
+          <p>5 月销售额占 Q2 的 89.9%，主力来自 1,999-3,999 元的“卵巢抗衰/胶囊”高客单套组，说明 KKID 私域人群对女性抗衰、内服型保养、囤货组合的支付意愿最强。</p>
+        </div>
+        <div class="card">
+          <h3>2. 拉新与转化链路</h3>
+          <p>洗眼液在 4 月贡献主要付费件数，低客单、体验装和多盒加赠适合作为入口品；5 月通过 618 满赠承接大促氛围，赠品不进入销售排行，但建议继续追踪领取后的复购转化。</p>
+        </div>
+        <div class="card">
+          <h3>3. Q3 深挖方向</h3>
+          <p>建议围绕“女性抗衰内服主套组 + 美白淡斑外用搭配 + 眼部护理入口品”做阶梯组合。按 5 月 8 日主销售批次推算，Q3 首个复购提醒应集中在 7 月中旬至 8 月初。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="section-title"><h2>季度 TOP 商品</h2><span class="note">按明细销售额</span></div>
+        <table class="table" id="topProducts"></table>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>经营建议</h2><span class="note">优先级从高到低</span></div>
+        <table class="table">
+          <tr><th>方向</th><th>动作</th></tr>
+          <tr><td><span class="pill">复购时间</span></td><td>以 5 月 8 日为主销售起点：胶囊/纯麦按 4 粒/天，短套组【318】约 70 天，建议 7 月 10-18 日触达；大套组【319/361】约 236 天，建议 12 月 15-30 日触达。卵巢按 2 粒/天，60 粒*3 类约 90 天，建议 7 月 25 日-8 月 6 日触达；120 粒*3+60 粒类约 210 天，建议 11 月 20 日-12 月 4 日触达。</td></tr>
+          <tr><td><span class="pill">高客单复购</span></td><td>对 5 月爆品胶囊/卵巢抗衰套组建立分层会员标签：短周期买家先进 7 月复购池，长周期大套组买家进入 11-12 月预售池，设置老客专享加赠。</td></tr>
+          <tr><td><span class="pill">美白季节性</span></td><td>Q3 延续 6 月美白面霜套组，增加“淡斑水 + 面霜 + 眼霜”组合，提高中阶客单。</td></tr>
+          <tr><td><span class="pill">入口品筛选</span></td><td>用洗眼液/体验装识别敏感、眼疲劳与轻护理人群，再定向推荐眼霜或抗衰内服。</td></tr>
+          <tr><td><span class="pill">赠品效率</span></td><td>满赠属于 0 元赠品，不进入销售排行；建议单独追踪赠品领取后的 14/30 天复购率，优化赠品门槛。</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <div class="footnote">
+      数据口径：销售额总览来自《Q2 销售额汇总.xlsx》中 KKID 云店的 `退后金额（GSV）`；商品排行来自三个月明细表，已剔除明细内“汇总”行和 0 元赠品。
+    </div>
+  </main>
+
+  <script>
+    const DATA = {"months": [{"month": "2026-04", "label": "04月", "officialSales": 31295.9, "officialGsv": 31295.9, "detailGmv": 32013.9, "qtyTotal": 97.0, "skuCount": 5, "topQty": [{"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "qty": 43.0, "gmv": 21457.0, "price": 499.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "S2025-00067", "组合商品名称": "私域&通用-【新】洗眼液经典款新【1盒】加赠便携款5支装1盒", "qty": 29.0, "gmv": 3741.0, "price": 129.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "FJ202401-208", "组合商品名称": "私域傅佳-【2026新】洗眼液经典款【4盒】加赠3盒5支装", "qty": 18.0, "gmv": 6462.0, "price": 359.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "LXG202401-50", "组合商品名称": "私域乐享购-仅三麦角硫因洗眼液纯洗款便携装", "qty": 6.0, "gmv": 294.0, "price": 49.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "MX202401-02", "组合商品名称": "私域妙选-仅三5000+PPM麦角硫因洗眼液体验装3盒装", "qty": 1.0, "gmv": 59.9, "price": 59.9, "category": "眼部护理 / 洗眼液", "month": "2026-04"}], "topGmv": [{"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "qty": 43.0, "gmv": 21457.0, "price": 499.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "FJ202401-208", "组合商品名称": "私域傅佳-【2026新】洗眼液经典款【4盒】加赠3盒5支装", "qty": 18.0, "gmv": 6462.0, "price": 359.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "S2025-00067", "组合商品名称": "私域&通用-【新】洗眼液经典款新【1盒】加赠便携款5支装1盒", "qty": 29.0, "gmv": 3741.0, "price": 129.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "LXG202401-50", "组合商品名称": "私域乐享购-仅三麦角硫因洗眼液纯洗款便携装", "qty": 6.0, "gmv": 294.0, "price": 49.0, "category": "眼部护理 / 洗眼液", "month": "2026-04"}, {"组合商品编码": "MX202401-02", "组合商品名称": "私域妙选-仅三5000+PPM麦角硫因洗眼液体验装3盒装", "qty": 1.0, "gmv": 59.9, "price": 59.9, "category": "眼部护理 / 洗眼液", "month": "2026-04"}], "category": [{"category": "眼部护理 / 洗眼液", "qty": 97.0, "gmv": 32013.9}], "salesShare": 0.06378742901801654, "mom": null, "detailGap": -718.0}, {"month": "2026-05", "label": "05月", "officialSales": 441244.0, "officialGsv": 441244.0, "detailGmv": 441743.0, "qtyTotal": 307.0, "skuCount": 31, "topQty": [{"组合商品编码": "KJ202501-324", "组合商品名称": "私域【324】-60mg卵巢120粒*3瓶+同款60粒1瓶+雨伞", "qty": 35.0, "gmv": 125965.0, "price": 3599.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "qty": 22.0, "gmv": 10978.0, "price": 499.0, "category": "眼部护理 / 洗眼液", "month": "2026-05"}, {"组合商品编码": "KJ202501-346", "组合商品名称": "私域【346】-60mg卵巢抗衰60粒3瓶+30mg纯麦60粒1瓶+小药盒", "qty": 20.0, "gmv": 39980.0, "price": 1999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-319", "组合商品名称": "私域【319】-胶囊120粒6+14粒*16+雨伞", "qty": 16.0, "gmv": 63984.0, "price": 3999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-364", "组合商品名称": "私域【364】-60mg卵巢120粒*3瓶+同款60粒1瓶", "qty": 16.0, "gmv": 57584.0, "price": 3599.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "FJ202401-262", "组合商品名称": "私域傅佳-玻麦妍5000ppm眼霜【2瓶】加赠千五轻盈霜", "qty": 16.0, "gmv": 12784.0, "price": 799.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-05"}, {"组合商品编码": "S2025-00067", "组合商品名称": "私域&通用-【新】洗眼液经典款新【1盒】加赠便携款5支装1盒", "qty": 15.0, "gmv": 1935.0, "price": 129.0, "category": "眼部护理 / 洗眼液", "month": "2026-05"}, {"组合商品编码": "KJ202501-318", "组合商品名称": "私域【318】-胶囊120粒2+14粒*3+小药盒", "qty": 13.0, "gmv": 18837.0, "price": 1449.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "FJ202401-243", "组合商品名称": "私域傅佳-美白淡斑水【3瓶】加赠千二次抛", "qty": 12.0, "gmv": 7188.0, "price": 599.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-05"}, {"组合商品编码": "FJ202401-241", "组合商品名称": "私域傅佳-美白淡斑水【1瓶】新机制加赠千二次抛", "qty": 12.0, "gmv": 2988.0, "price": 249.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-05"}], "topGmv": [{"组合商品编码": "KJ202501-324", "组合商品名称": "私域【324】-60mg卵巢120粒*3瓶+同款60粒1瓶+雨伞", "qty": 35.0, "gmv": 125965.0, "price": 3599.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-319", "组合商品名称": "私域【319】-胶囊120粒6+14粒*16+雨伞", "qty": 16.0, "gmv": 63984.0, "price": 3999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-364", "组合商品名称": "私域【364】-60mg卵巢120粒*3瓶+同款60粒1瓶", "qty": 16.0, "gmv": 57584.0, "price": 3599.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-346", "组合商品名称": "私域【346】-60mg卵巢抗衰60粒3瓶+30mg纯麦60粒1瓶+小药盒", "qty": 20.0, "gmv": 39980.0, "price": 1999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-318", "组合商品名称": "私域【318】-胶囊120粒2+14粒*3+小药盒", "qty": 13.0, "gmv": 18837.0, "price": 1449.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "KJ202501-361", "组合商品名称": "私域【361】-胶囊120粒6+14粒*16", "qty": 4.0, "gmv": 15996.0, "price": 3999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-05"}, {"组合商品编码": "FJ202401-262", "组合商品名称": "私域傅佳-玻麦妍5000ppm眼霜【2瓶】加赠千五轻盈霜", "qty": 16.0, "gmv": 12784.0, "price": 799.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-05"}, {"组合商品编码": "KTT202401-192", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【黑面霜】", "qty": 9.0, "gmv": 11826.0, "price": 1314.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-05"}, {"组合商品编码": "KTT202401-193", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【美白轻盈霜】", "qty": 9.0, "gmv": 11826.0, "price": 1314.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-05"}, {"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "qty": 22.0, "gmv": 10978.0, "price": 499.0, "category": "眼部护理 / 洗眼液", "month": "2026-05"}], "category": [{"category": "女性抗衰 / 口服胶囊", "qty": 113.0, "gmv": 327857.0}, {"category": "美白淡斑 / 面霜水乳", "qty": 128.0, "gmv": 94802.0}, {"category": "眼部护理 / 洗眼液", "qty": 50.0, "gmv": 15100.0}, {"category": "其他", "qty": 16.0, "gmv": 3984.0}], "salesShare": 0.8993452921828639, "mom": 13.099099243031834, "detailGap": -499.0}, {"month": "2026-06", "label": "06月", "officialSales": 18088.12, "officialGsv": 18088.12, "detailGmv": 19769.0, "qtyTotal": 21.0, "skuCount": 12, "topQty": [{"组合商品编码": "KTT202401-192", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【黑面霜】", "qty": 5.0, "gmv": 6570.0, "price": 1314.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "KTT202401-193", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【美白轻盈霜】", "qty": 3.0, "gmv": 3942.0, "price": 1314.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "FJ202401-276", "组合商品名称": "私域傅佳-5000美白轻盈霜【1瓶】加赠千五轻盈霜", "qty": 3.0, "gmv": 1347.0, "price": 449.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "FJ202401-253", "组合商品名称": "私域傅佳-千五黑面霜私模款【1瓶】2026新机制加赠千五轻盈霜", "qty": 2.0, "gmv": 998.0, "price": 499.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "KJ202501-222", "组合商品名称": "私域【222】-60mg卵巢抗衰60粒3瓶+14粒*4+小药盒*1", "qty": 1.0, "gmv": 1999.0, "price": 1999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-06"}, {"组合商品编码": "KJ202501-318", "组合商品名称": "私域【318】-胶囊120粒2+14粒*3+小药盒", "qty": 1.0, "gmv": 1449.0, "price": 1449.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-06"}, {"组合商品编码": "FJ202401-262", "组合商品名称": "私域傅佳-玻麦妍5000ppm眼霜【2瓶】加赠千五轻盈霜", "qty": 1.0, "gmv": 799.0, "price": 799.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "KJ202501-200", "组合商品名称": "私域【200】-60mg卵巢抗衰60粒1瓶", "qty": 1.0, "gmv": 719.0, "price": 719.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-06"}, {"组合商品编码": "FJ202401-243", "组合商品名称": "私域傅佳-美白淡斑水【3瓶】加赠千二次抛", "qty": 1.0, "gmv": 599.0, "price": 599.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "qty": 1.0, "gmv": 499.0, "price": 499.0, "category": "眼部护理 / 洗眼液", "month": "2026-06"}], "topGmv": [{"组合商品编码": "KTT202401-192", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【黑面霜】", "qty": 5.0, "gmv": 6570.0, "price": 1314.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "KTT202401-193", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【美白轻盈霜】", "qty": 3.0, "gmv": 3942.0, "price": 1314.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "KJ202501-222", "组合商品名称": "私域【222】-60mg卵巢抗衰60粒3瓶+14粒*4+小药盒*1", "qty": 1.0, "gmv": 1999.0, "price": 1999.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-06"}, {"组合商品编码": "KJ202501-318", "组合商品名称": "私域【318】-胶囊120粒2+14粒*3+小药盒", "qty": 1.0, "gmv": 1449.0, "price": 1449.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-06"}, {"组合商品编码": "FJ202401-276", "组合商品名称": "私域傅佳-5000美白轻盈霜【1瓶】加赠千五轻盈霜", "qty": 3.0, "gmv": 1347.0, "price": 449.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "FJ202401-253", "组合商品名称": "私域傅佳-千五黑面霜私模款【1瓶】2026新机制加赠千五轻盈霜", "qty": 2.0, "gmv": 998.0, "price": 499.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "FJ202401-262", "组合商品名称": "私域傅佳-玻麦妍5000ppm眼霜【2瓶】加赠千五轻盈霜", "qty": 1.0, "gmv": 799.0, "price": 799.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "KJ202501-200", "组合商品名称": "私域【200】-60mg卵巢抗衰60粒1瓶", "qty": 1.0, "gmv": 719.0, "price": 719.0, "category": "女性抗衰 / 口服胶囊", "month": "2026-06"}, {"组合商品编码": "FJ202401-243", "组合商品名称": "私域傅佳-美白淡斑水【3瓶】加赠千二次抛", "qty": 1.0, "gmv": 599.0, "price": 599.0, "category": "美白淡斑 / 面霜水乳", "month": "2026-06"}, {"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "qty": 1.0, "gmv": 499.0, "price": 499.0, "category": "眼部护理 / 洗眼液", "month": "2026-06"}], "category": [{"category": "美白淡斑 / 面霜水乳", "qty": 17.0, "gmv": 15103.0}, {"category": "女性抗衰 / 口服胶囊", "qty": 3.0, "gmv": 4167.0}, {"category": "眼部护理 / 洗眼液", "qty": 1.0, "gmv": 499.0}], "salesShare": 0.036867278799119545, "mom": -0.9590065360662128, "detailGap": -1680.880000000001}], "quarter": {"sales": 490628.02, "gsv": 490628.02, "qty": 425.0, "skuCount": 33, "paidAov": 1154.4188705882354, "category": [{"category": "女性抗衰 / 口服胶囊", "qty": 116.0, "gmv": 332024.0, "gmvShare": 0.6727590183210242}, {"category": "美白淡斑 / 面霜水乳", "qty": 145.0, "gmv": 109905.0, "gmvShare": 0.22269347971403322}, {"category": "眼部护理 / 洗眼液", "qty": 148.0, "gmv": 47612.9, "gmvShare": 0.09647497730108998}, {"category": "其他", "qty": 16.0, "gmv": 3984.0, "gmvShare": 0.008072524663852495}], "topProducts": [{"组合商品编码": "KJ202501-324", "组合商品名称": "私域【324】-60mg卵巢120粒*3瓶+同款60粒1瓶+雨伞", "category": "女性抗衰 / 口服胶囊", "qty": 35.0, "gmv": 125965.0, "price": 3599.0}, {"组合商品编码": "KJ202501-319", "组合商品名称": "私域【319】-胶囊120粒6+14粒*16+雨伞", "category": "女性抗衰 / 口服胶囊", "qty": 16.0, "gmv": 63984.0, "price": 3999.0}, {"组合商品编码": "KJ202501-364", "组合商品名称": "私域【364】-60mg卵巢120粒*3瓶+同款60粒1瓶", "category": "女性抗衰 / 口服胶囊", "qty": 16.0, "gmv": 57584.0, "price": 3599.0}, {"组合商品编码": "KJ202501-346", "组合商品名称": "私域【346】-60mg卵巢抗衰60粒3瓶+30mg纯麦60粒1瓶+小药盒", "category": "女性抗衰 / 口服胶囊", "qty": 20.0, "gmv": 39980.0, "price": 1999.0}, {"组合商品编码": "S2025-00004", "组合商品名称": "私域&通用-洗眼液纯洗版【3盒】加赠3盒0.5ml便携装", "category": "眼部护理 / 洗眼液", "qty": 66.0, "gmv": 32934.0, "price": 499.0}, {"组合商品编码": "KJ202501-318", "组合商品名称": "私域【318】-胶囊120粒2+14粒*3+小药盒", "category": "女性抗衰 / 口服胶囊", "qty": 14.0, "gmv": 20286.0, "price": 1449.0}, {"组合商品编码": "KTT202401-192", "组合商品名称": "私域快团团-【2026】美白高阶1314套组【黑面霜】", "category": "美白淡斑 / 面霜水乳", "qty": 14.0, "gmv": 18396.0, "price": 1314.0}, {"组合商品编码": "KJ202501-361", "组合商品名称": "私域【361】-胶囊120粒6+14粒*16", "category": "女性抗衰 / 口服胶囊", "qty": 4.0, "gmv": 15996.0, "price": 3999.0}]}, "format": {"yuan": "¥490,628.02", "gsv": "¥490,628.02", "paidAov": "¥1,154.42"}};
+    const money = value => new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY', maximumFractionDigits: 0 }).format(value || 0);
+    const money2 = value => new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value || 0);
+    const num = value => new Intl.NumberFormat('zh-CN').format(value || 0);
+    const pct = value => `${((value || 0) * 100).toFixed(1)}%`;
+
+    function renderBars(el, rows, valueKey, formatter, color) {
+      const max = Math.max(...rows.map(row => row[valueKey] || 0), 1);
+      el.innerHTML = rows.map(row => `
+        <div class="bar-row">
+          <div class="name" title="${row['组合商品名称']}">${row['组合商品名称']}</div>
+          <div class="track"><div class="fill" style="width:${((row[valueKey] || 0) / max * 100).toFixed(1)}%; background:${color}"></div></div>
+          <div class="value">${formatter(row[valueKey])}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderMonthlySales() {
+      const el = document.getElementById('monthlySales');
+      const max = Math.max(...DATA.months.map(m => m.officialSales), 1);
+      el.innerHTML = DATA.months.map((m, idx) => `
+        <div class="month-bar">
+          <div class="col ${idx === 1 ? 'may' : idx === 2 ? 'june' : ''}" style="height:${Math.max(4, m.officialSales / max * 160)}px"></div>
+          <strong>${money(m.officialSales)}</strong>
+          <span class="note">${m.label} · 占比 ${pct(m.salesShare)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCategoryPie() {
+      const el = document.getElementById('categoryPie');
+      const rows = DATA.quarter.category;
+      const colors = ['#177e89', '#b98223', '#4f8f5b', '#c75d4d', '#3b6ea8'];
+      let cursor = 0;
+      const segments = rows.map((row, idx) => {
+        const start = cursor;
+        cursor += (row.gmvShare || 0) * 100;
+        return `${colors[idx % colors.length]} ${start.toFixed(2)}% ${cursor.toFixed(2)}%`;
+      }).join(', ');
+      el.innerHTML = `
+        <div class="pie" style="background: conic-gradient(${segments})"></div>
+        <div class="legend">
+          ${rows.map((row, idx) => `
+            <div class="legend-row">
+              <span class="dot" style="background:${colors[idx % colors.length]}"></span>
+              <span class="name">${row.category}</span>
+              <strong>${pct(row.gmvShare)}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderMonth(index) {
+      const m = DATA.months[index];
+      document.querySelectorAll('.tab').forEach((tab, i) => tab.classList.toggle('active', i === index));
+      document.getElementById('qtyTitle').textContent = `${m.label}数量排行`;
+      document.getElementById('gmvTitle').textContent = `${m.label}金额排行`;
+      document.getElementById('monthSummaryTitle').textContent = `${m.label}结构与口径`;
+      const gap = m.detailGap === 0
+        ? '汇总口径与明细口径一致'
+        : (m.detailGap > 0
+          ? `汇总口径高于明细口径 ${money2(Math.abs(m.detailGap))}`
+          : `明细口径高于汇总口径 ${money2(Math.abs(m.detailGap))}`);
+      document.getElementById('monthSummaryNote').textContent = `正式 GSV ${money2(m.officialSales)}；${gap}`;
+      renderBars(document.getElementById('qtyBars'), m.topQty, 'qty', v => num(v), '#4f8f5b');
+      renderBars(document.getElementById('gmvBars'), m.topGmv, 'gmv', v => money(v), '#177e89');
+
+      const cat = document.getElementById('monthCategory');
+      const max = Math.max(...m.category.map(row => row.gmv), 1);
+      cat.innerHTML = `<tr><th>品类</th><th>数量</th><th>明细销售额</th><th>结构</th></tr>` + m.category.map(row => `
+        <tr>
+          <td><span class="pill">${row.category}</span></td>
+          <td>${num(row.qty)}</td>
+          <td>${money2(row.gmv)}</td>
+          <td><div class="track"><div class="fill" style="width:${(row.gmv / max * 100).toFixed(1)}%"></div></div></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTopProducts() {
+      const el = document.getElementById('topProducts');
+      el.innerHTML = `<tr><th>商品</th><th>品类</th><th>数量</th><th>销售额</th></tr>` + DATA.quarter.topProducts.map(row => `
+        <tr>
+          <td>${row['组合商品名称']}</td>
+          <td><span class="pill">${row.category}</span></td>
+          <td>${num(row.qty)}</td>
+          <td>${money2(row.gmv)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function init() {
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = DATA.months.map((m, i) => `<button class="tab${i === 0 ? ' active' : ''}" type="button" onclick="renderMonth(${i})">${m.label}</button>`).join('');
+      renderMonthlySales();
+      renderCategoryPie();
+      renderTopProducts();
+      renderMonth(0);
+    }
+    init();
+  </script>
+</body>
+</html>
